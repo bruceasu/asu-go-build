@@ -6,8 +6,10 @@ cd %~dp0
 set GOOS=windows
 :: amd64,  386
 set GOARCH=amd64
-go build -o go-build.exe
-call cpfile go-build.exe c:\green\
+set CGO_ENABLED=0
+go build -ldflags="-s -w" -o go-build.exe
+c:\green\tcc\upx -f --best --lzma go-build.exe
+call cpfile go-build.exe c:\green\gbuild.exe
 call cpfile go-build.exe c:\green\go\bin
 cd %CWD%
 endLocal

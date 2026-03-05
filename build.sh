@@ -9,7 +9,7 @@ mkdir -p $OUTPUT_DIR
 
 # 本地编译
 echo "编译本地执行文件..."
-GOOS=$(go env GOOS) GOARCH=$(go env GOARCH) go build -o $OUTPUT_DIR/$PROJECT_NAME-$GOOS-$GOARCH
+GOOS=$(go env GOOS) GOARCH=$(go env GOARCH) CGO_ENABLED=0 go build  -ldflags="-s -w" -o $OUTPUT_DIR/$PROJECT_NAME-$GOOS-$GOARCH
 
 # 交叉编译
 #PLATFORMS=("windows/amd64" "linux/amd64" "darwin/amd64")

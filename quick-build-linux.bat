@@ -6,6 +6,7 @@ cd %~dp0
 set GOOS=linux
 :: amd64,  386
 set GOARCH=amd64
-go build -o go-build
+set CGO_ENABLED=0
+go build -ldflags="-s -w" -o go-build
 cd %CWD%
 endLocal
