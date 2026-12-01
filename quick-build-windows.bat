@@ -13,3 +13,6 @@ call cpfile go-build.exe c:\green\gbuild.exe
 call cpfile go-build.exe c:\green\go\bin
 cd %CWD%
 endLocal
+
+:: Windows
+:: go build -ldflags="-H windowsgui" -o clipboard-downloader.exe
